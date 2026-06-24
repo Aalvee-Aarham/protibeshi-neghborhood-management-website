@@ -8,12 +8,15 @@ export type ChatUser = {
   last_name?: string | null;
   username?: string | null;
   profile_picture?: string | null;
+  full_name?: string;
+  email?: string | null;
 };
 
 export type ChatConversation = {
   id: number;
   listing_id: number | null;
   last_message: string | null;
+  latest_message?: ChatMessage | null;
   unread_count: number;
   is_admin_inbox?: boolean;
   is_gemini_inbox?: boolean;
@@ -28,7 +31,8 @@ export type ChatMessage = {
   id: number | string;
   conversation_id: number;
   message: string;
-  sender_id: number;
+  sender_id: number | string;
+  receiver_id?: number | string | null;
   is_read: boolean;
   created_at: string;
   updated_at?: string;

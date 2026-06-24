@@ -9,6 +9,7 @@ import {
     ComplaintItem,
     ComplaintPriority,
     ComplaintStatus,
+    ComplaintUpdate,
     ComplaintVisibility,
 } from '../types/complaint.types';
 import { filterComplaints } from './useComplaintFilters';
@@ -138,7 +139,7 @@ const normalizeComplaint = (raw: Record<string, unknown>): ComplaintItem => {
 
             return note ? { stage, date, note } : { stage, date };
         })
-        .filter((entry): entry is ComplaintItem['updates'][number] => entry !== null);
+        .filter(Boolean) as ComplaintUpdate[];
 
     const internalNotesSource = Array.isArray(raw.internal_notes)
         ? raw.internal_notes

@@ -210,6 +210,7 @@ export interface ReliefApiItem {
   body?: string;
   help_type?: string;
   helpType?: string;
+  type?: string;
   urgency?: string;
   status?: string;
   location?: string;
@@ -220,6 +221,12 @@ export interface ReliefApiItem {
   user?: ReliefApiUser | null;
   author?: ReliefApiUser | null;
   comments?: ReliefApiComment[];
+  user_id?: number | string;
+  visibility?: string;
+  contact_preference?: string;
+  time_sensitivity?: string;
+  has_offered_help?: boolean;
+  helpers_count?: number | string;
 }
 
 export interface OfferApiItem {
@@ -227,11 +234,15 @@ export interface OfferApiItem {
   title?: string;
   description?: string;
   help_type?: string;
+  help_types?: string[];
   availability?: string;
-  service_radius?: number;
+  service_radius?: number | string;
   location?: string;
   created_at?: string;
   createdAt?: string;
+  short_summary?: string;
+  contact_preference?: string;
+  is_recurring?: boolean;
   user?: ReliefApiUser | null;
   author?: ReliefApiUser | null;
 }

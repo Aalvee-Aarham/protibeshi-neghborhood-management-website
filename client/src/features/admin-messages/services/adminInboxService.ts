@@ -7,6 +7,8 @@ const ADMIN_INBOX_MESSAGES_KEY = 'protibeshi_admin_inbox_messages';
 const getMockConversations = (): ChatConversation[] => [
   {
     id: 1,
+    listing_id: null,
+    last_message: 'Hello, I have a question about my listing.',
     user: {
       id: 1,
       name: 'Alice Johnson',
@@ -23,11 +25,14 @@ const getMockConversations = (): ChatConversation[] => [
       message: 'Hello, I have a question about my listing.',
       is_read: false,
       created_at: new Date(Date.now() - 3600000).toISOString(),
+      sender: null,
     },
     unread_count: 1,
   },
   {
     id: 2,
+    listing_id: null,
+    last_message: 'Your service request has been approved.',
     user: {
       id: 2,
       name: 'Bob Smith',
@@ -44,6 +49,7 @@ const getMockConversations = (): ChatConversation[] => [
       message: 'Your service request has been approved.',
       is_read: true,
       created_at: new Date(Date.now() - 86400000).toISOString(),
+      sender: null,
     },
     unread_count: 0,
   }
@@ -81,6 +87,7 @@ const readMessages = (conversationId: number): ChatMessage[] => {
         message: 'Hello, I have a question about my listing.',
         is_read: false,
         created_at: new Date(Date.now() - 3600000).toISOString(),
+        sender: null,
       }];
     }
     if (conversationId === 2) {
@@ -92,6 +99,7 @@ const readMessages = (conversationId: number): ChatMessage[] => {
         message: 'Your service request has been approved.',
         is_read: true,
         created_at: new Date(Date.now() - 86400000).toISOString(),
+        sender: null,
       }];
     }
     return [];
@@ -129,6 +137,8 @@ export const startAdminInboxConversation = async (userId: number): Promise<ChatC
   
   const newConversation: ChatConversation = {
     id: Date.now(),
+    listing_id: null,
+    last_message: null,
     user: {
       id: user.id,
       name: user.name,
@@ -167,6 +177,7 @@ export const sendAdminInboxMessage = async (
     message,
     is_read: true,
     created_at: new Date().toISOString(),
+    sender: null,
   };
   
   messages.push(newMessage);

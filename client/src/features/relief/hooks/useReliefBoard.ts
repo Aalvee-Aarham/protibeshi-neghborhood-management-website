@@ -11,6 +11,10 @@ import type {
   ReliefRequest,
   ReliefRequestFormState,
   ReliefUrgency,
+  ReliefApiUser,
+  ReliefApiComment,
+  ReliefApiItem,
+  OfferApiItem,
 } from '../types/relief.types';
 import { reliefHelpTypes } from '../types/relief.types';
 import { useReliefFilters } from './useReliefFilters';
@@ -270,13 +274,14 @@ const resolveCommentAuthorName = (comment: ReliefApiComment): string => {
 const normalizeReliefComment = (comment: ReliefApiComment): ReliefComment => {
   const author = resolveCommentAuthorName(comment);
   const avatarUrl = resolveReliefUserProfilePhoto(comment.user);
+  const messageText = String(comment.message || comment.body || comment.content || '');
 
   return {
     id: String(comment.id),
     author,
     avatarInitials: toAvatarInitials(author),
     avatarUrl,
-    message: String(comment.comment || ''),
+    message: messageText,
     createdAt: String(comment.created_at || new Date().toISOString()),
   };
 };
@@ -642,7 +647,7 @@ export const useReliefBoard = (options: UseReliefBoardOptions = {}) => {
         author: 'Current User',
         avatarInitials: 'CU',
         avatarUrl: null,
-        message: content,
+        message: message,
         createdAt: new Date().toISOString(),
       };
 

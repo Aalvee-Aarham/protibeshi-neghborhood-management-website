@@ -29,7 +29,14 @@ import { getServices } from '@/services/serviceService';
 import { getComplaints } from '@/services/complaintService';
 import { getReliefs } from '@/api/relief';
 
-const profileFields = [
+type ProfileField = {
+  label: string;
+  value: string;
+  icon: typeof UserRound;
+  fullWidth?: boolean;
+};
+
+const profileFields: ProfileField[] = [
   { label: 'Full Name', value: 'user', icon: UserRound },
   { label: 'Username', value: '@user123', icon: BadgeCheck },
   { label: 'Email', value: 'user123@gmail.com', icon: Mail },
@@ -38,7 +45,7 @@ const profileFields = [
   { label: 'Neighborhood', value: 'Mirpur', icon: MapPin },
   { label: 'Full Address', value: '1111,user,Mirpur', icon: MapPin, fullWidth: true },
   { label: 'Short Bio', value: 'Life iz a Race!! Run!! Run!! Run!!', icon: Pencil, fullWidth: true },
-] as const;
+];
 
 const accountDetails = [
   { label: 'Account Created', value: 'May 23, 2026', icon: CalendarDays },

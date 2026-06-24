@@ -7,7 +7,7 @@ export function createComplaint(
   complaint?: unknown;
 }>;
 
-export function getComplaints(): Promise<unknown>;
+export function getComplaints(): Promise<{ data: unknown[] }>;
 
 export function getAdminComplaints(
   token?: string,

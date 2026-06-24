@@ -72,7 +72,7 @@ const formatCallTime = (value: string | null | undefined) => {
 };
 
 const isMissedCall = (session: ConversationCallSession) => {
-  return session.status === 'ended' && !session.accepted_at;
+  return session.status === 'ended' && session.duration_seconds === 0;
 };
 
 const getCallDirectionLabel = (

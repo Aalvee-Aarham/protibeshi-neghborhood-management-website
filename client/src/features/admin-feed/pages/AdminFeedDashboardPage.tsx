@@ -94,7 +94,7 @@ export const AdminFeedDashboardPage = () => {
         const updated = await updateAdminRestaurantStatus(restaurantId, status);
 
         setRestaurants((previous) => {
-          if (restaurantMode === 'requests' && status !== 'pending') {
+          if (restaurantMode === 'requests') {
             return previous.filter((item) => item.id !== restaurantId);
           }
 
@@ -129,21 +129,21 @@ export const AdminFeedDashboardPage = () => {
           <span className="afd-sync-chip">Last Sync: {syncLabel}</span>
           <motion.button
             type="button"
-            className={`afd-btn ${dashboard.reviewQueue === 'gemini-approved' ? 'afd-btn-primary' : 'afd-btn-neutral'} afd-ripple-btn`}
+            className={`afd-btn ${dashboard.reviewQueue === 'gemini' ? 'afd-btn-primary' : 'afd-btn-neutral'} afd-ripple-btn`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => {
-              if (dashboard.reviewQueue === 'gemini-approved') {
+              if (dashboard.reviewQueue === 'gemini') {
                 dashboard.setReviewQueue('all');
                 return;
               }
 
-              dashboard.setReviewQueue('gemini-approved');
+              dashboard.setReviewQueue('gemini');
               dashboard.setActiveTab('verified');
             }}
           >
             <ShieldCheck size={14} />
-            {dashboard.reviewQueue === 'gemini-approved' ? 'Showing Gemini Approved' : 'Gemini Approved'}
+            {dashboard.reviewQueue === 'gemini' ? 'Showing Gemini Approved' : 'Gemini Approved'}
           </motion.button>
           <motion.button
             type="button"
